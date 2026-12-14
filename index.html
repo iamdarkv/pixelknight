@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Knight — Game 2D Pixel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="arcade-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="badge">2D PIXEL</span>
+        <h1>PIXEL KNIGHT</h1>
+      </div>
+      <div class="top-actions">
+        <button id="btn-sound" class="pixel-btn" type="button" title="Bật / Tắt âm thanh (M)">
+          Âm thanh: BẬT
+        </button>
+        <button id="btn-pause" class="pixel-btn" type="button" title="Tạm dừng (P)">
+          Tạm dừng
+        </button>
+      </div>
+    </header>
+
+    <section class="game-stage" aria-label="Khu vực trò chơi">
+      <canvas id="game-canvas" width="320" height="192"></canvas>
+
+      <!-- HUD trên màn hình -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-left">
+          <div id="hud-hearts" class="hearts" aria-label="Máu"></div>
+          <div class="dash-wrap" title="Thanh hồi Lướt (Shift / K)">
+            <span class="hud-label">LƯỚT</span>
+            <div class="dash-bar">
+              <div id="dash-fill" class="dash-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hud-center">
+          <span id="hud-wave" class="pill">ĐỢT 1</span>
+          <span id="hud-combo" class="pill combo hidden">x1</span>
+        </div>
+        <div class="hud-right">
+          <div class="score-box">
+            <span class="hud-label">ĐIỂM</span>
+            <span id="hud-score" class="score-val">0</span>
+          </div>
+          <div class="score-box">
+            <span class="hud-label">KỶ LỤC</span>
+            <span id="hud-best" class="score-val">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Màn hình bắt đầu -->
+      <div id="screen-start" class="overlay">
+        <div class="panel">
+          <div class="title-tag">ARCADE SURVIVAL</div>
+          <h2>PIXEL KNIGHT</h2>
+          <p class="subtitle">Tiêu diệt bầy Slime, nhặt xu và sống sót qua các đợt tấn công!</p>
+          <div class="controls-grid">
+            <div><kbd>W A S D</kbd> / <kbd>↑ ↓ ← →</kbd> Di chuyển</div>
+            <div><kbd>Space</kbd> / <kbd>J</kbd> / <kbd>Chuột trái</kbd> Chém kiếm</div>
+            <div><kbd>Shift</kbd> / <kbd>K</kbd> Lướt né (Bất tử tạm thời)</div>
+            <div><kbd>P</kbd> Tạm dừng &bull; <kbd>M</kbd> Âm thanh</div>
+          </div>
+          <button id="btn-start" class="pixel-btn primary" type="button">BẮT ĐẦU CHƠI (ENTER)</button>
+        </div>
+      </div>
+
+      <!-- Màn hình tạm dừng -->
+      <div id="screen-pause" class="overlay hidden">
+        <div class="panel compact">
+          <h2>TẠM DỪNG</h2>
+          <p class="subtitle">Nhấn <kbd>P</kbd> hoặc <kbd>Esc</kbd> để tiếp tục.</p>
+          <div class="btn-row">
+            <button id="btn-resume" class="pixel-btn primary" type="button">TIẾP TỤC</button>
+            <button id="btn-restart-pause" class="pixel-btn" type="button">CHƠI LẠI</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Màn hình chọn nâng cấp giữa các đợt -->
+      <div id="screen-upgrade" class="overlay hidden">
+        <div class="panel">
+          <div class="title-tag">HOÀN THÀNH ĐỢT!</div>
+          <h2>CHỌN NÂNG CẤP</h2>
+          <p class="subtitle">Chọn 1 kỹ năng (nhấn phím <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd> hoặc bấm chuột)</p>
+          <div id="upgrade-list" class="upgrade-list"></div>
+        </div>
+      </div>
+
+      <!-- Màn hình kết thúc -->
+      <div id="screen-gameover" class="overlay hidden">
+        <div class="panel compact">
+          <div class="title-tag danger">THẤT BẠI</div>
+          <h2>GAME OVER</h2>
+          <div class="stats-summary">
+            <div>Điểm số: <strong id="final-score">0</strong></div>
+            <div>Đạt tới: <strong id="final-wave">Đợt 1</strong></div>
+            <div>Kỷ lục: <strong id="final-best">0</strong></div>
+          </div>
+          <button id="btn-restart" class="pixel-btn primary" type="button">CHƠI LẠI (ENTER)</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottom-hint">
+      <span>Mẹo: Chém trúng nhiều Slime liên tiếp để tăng Combo! Mỗi 5 đợt sẽ xuất hiện Vua Slime.</span>
+    </footer>
+  </main>
+
+  <script src="sprites.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
